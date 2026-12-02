@@ -1,0 +1,657 @@
+/* ==========================================================================
+   CATÁLOGO FA — Estilos principales
+   Diseño minimalista, deportivo, mobile-first y de alto rendimiento.
+   ========================================================================== */
+
+:root {
+  --bg: #F7F7F5;
+  --surface: #FFFFFF;
+  --surface-muted: #EFEFEB;
+  --text-primary: #111214;
+  --text-secondary: #545962;
+  --border: #E2E2DC;
+  --accent: #E84A27;
+  --accent-dark: #CC3B1B;
+  --whatsapp: #1FA855;
+  --whatsapp-hover: #178F46;
+
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 2px 10px rgba(17, 18, 20, 0.04), 0 1px 3px rgba(17, 18, 20, 0.06);
+  --shadow-card-hover: 0 12px 28px rgba(17, 18, 20, 0.09), 0 4px 10px rgba(17, 18, 20, 0.05);
+  --shadow-float: 0 8px 24px rgba(31, 168, 85, 0.35);
+
+  --header-height: 68px;
+  --transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 18px;
+}
+
+/* ==========================================================================
+   Encabezado (Header)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(247, 247, 245, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background-color: var(--text-primary);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  border-radius: 6px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.18rem, 4.4vw, 1.45rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.main-nav {
+  display: none;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: color var(--transition);
+  padding-block: 4px;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--text-primary);
+}
+
+/* Botones generales */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+  border: none;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-whatsapp-header {
+  background-color: var(--whatsapp);
+  color: #FFFFFF;
+  padding: 9px 14px;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-whatsapp-header:hover,
+.btn-whatsapp-header:focus-visible {
+  background-color: var(--whatsapp-hover);
+}
+
+.icon-wa {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Barra de categorías móvil */
+.mobile-nav {
+  border-top: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mobile-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-nav-pill {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.mobile-nav-pill:hover,
+.mobile-nav-pill:focus-visible {
+  background-color: var(--text-primary);
+  color: #FFFFFF;
+  border-color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Sección Principal (Hero)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  padding: 48px 0 44px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(232, 74, 39, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, #EFEFEB 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background-color: rgba(232, 74, 39, 0.1);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.45rem, 7.5vw, 4.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.02rem, 2.5vw, 1.22rem);
+  color: var(--text-secondary);
+  font-weight: 500;
+  max-width: 540px;
+  margin-inline: auto;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-primary {
+  background-color: var(--text-primary);
+  color: #FFFFFF;
+  padding: 14px 26px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--accent);
+}
+
+.icon-arrow {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================================================
+   Catálogo de Productos
+   ========================================================================== */
+
+.catalog {
+  padding: 40px 0 72px;
+}
+
+.category-section {
+  scroll-margin-top: 128px;
+}
+
+.category-section + .category-section {
+  margin-top: 52px;
+  padding-top: 44px;
+  border-top: 1px solid var(--border);
+}
+
+.category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.category-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-accent-bar {
+  width: 5px;
+  height: 26px;
+  background-color: var(--accent);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.category-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 4vw, 2.2rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.category-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Grilla de tarjetas */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Tarjeta de producto */
+.product-card {
+  min-width: 0;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: #D2D2CA;
+}
+
+.product-media {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%;
+  flex-shrink: 0;
+  background-color: var(--surface-muted);
+  overflow: hidden;
+}
+
+.product-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.03);
+}
+
+.product-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 14px;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-category-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.product-price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+}
+
+.product-actions {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.btn-whatsapp-card {
+  width: 100%;
+  background-color: var(--whatsapp);
+  color: #FFFFFF;
+  padding: 13px 16px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.btn-whatsapp-card:hover,
+.btn-whatsapp-card:focus-visible {
+  background-color: var(--whatsapp-hover);
+}
+
+/* ==========================================================================
+   Pie de página (Footer)
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--text-primary);
+  color: #FFFFFF;
+  padding: 40px 0 92px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand-logo--footer .brand-mark {
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+}
+
+.brand-logo--footer .brand-name {
+  color: #FFFFFF;
+}
+
+.footer-tagline {
+  margin-top: 10px;
+  font-size: 0.96rem;
+  color: #B6BAC2;
+  font-weight: 500;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  width: 100%;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.footer-btn:active {
+  transform: scale(0.98);
+}
+
+.footer-btn--whatsapp {
+  background-color: var(--whatsapp);
+  color: #FFFFFF;
+}
+
+.footer-btn--whatsapp:hover,
+.footer-btn--whatsapp:focus-visible {
+  background-color: var(--whatsapp-hover);
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  font-size: 0.82rem;
+  color: #8A9099;
+}
+
+/* ==========================================================================
+   Botón flotante de WhatsApp
+   ========================================================================== */
+
+.whatsapp-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 200;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: var(--whatsapp);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-float);
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  background-color: var(--whatsapp-hover);
+  transform: scale(1.06);
+}
+
+.whatsapp-float:active {
+  transform: scale(0.96);
+}
+
+.icon-wa-float {
+  width: 30px;
+  height: 30px;
+}
+
+/* ==========================================================================
+   Responsive (Móviles pequeños, Tablets y Escritorio)
+   ========================================================================== */
+
+@media (max-width: 380px) {
+  .container {
+    padding-inline: 14px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
+
+  .btn-whatsapp-header {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .mobile-nav-pill {
+    padding: 6px 8px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .hero {
+    padding: 64px 0 58px;
+  }
+
+  .footer-btn {
+    width: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .main-nav {
+    display: flex;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  .category-section {
+    scroll-margin-top: 88px;
+  }
+
+  .catalog {
+    padding: 56px 0 88px;
+  }
+
+  .site-footer {
+    padding: 44px 0 32px;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .whatsapp-float {
+    right: 26px;
+    bottom: 26px;
+    width: 62px;
+    height: 62px;
+  }
+}
